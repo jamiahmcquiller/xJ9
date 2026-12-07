@@ -7,6 +7,40 @@
     }, {rootMargin:'36px'});
     document.querySelectorAll('.hero figure,.radar-panel').forEach(node => observer.observe(node));
   }
+  // These are presentation states, not operation results or a backend.
+  const expression = Object.freeze({
+    idle:{box:'0 0 182 210',label:'Idle'},
+    listening:{box:'176 0 190 210',label:'Listening'},
+    thinking:{box:'373 0 193 210',label:'Thinking'},
+    scanning:{box:'373 0 193 210',label:'Scanning'},
+    warning:{box:'373 0 193 210',label:'Warning'},
+    speaking:{box:'582 0 179 210',label:'Speaking'},
+    completed:{box:'582 0 179 210',label:'Completed'}
+  });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const showFace = (container,state) => {
+    const pose=expression[state];
+    if (!container || !Object.hasOwn(expression,state) || !pose) return;
+    const drawing=container.querySelector('svg.jenny-frame');
+    container.dataset.jennyFace=state;
+    if (drawing) drawing.setAttribute('viewBox',pose.box);
+    if (!reduced.matches && container.animate) {
+      container.animate([{opacity:.83},{opacity:1}],{duration:160,easing:'ease-out'});
+    }
+  };
+  const gallery=document.querySelector('[data-jenny-preview]');
+  if (gallery) {
+    const controls=[...gallery.querySelectorAll('[data-expression]')];
+    const artworks=document.querySelectorAll('[data-jenny-hero],[data-jenny-preview-face]');
+    const status=gallery.querySelector('[data-expression-status]');
+    controls.forEach(button=>button.addEventListener('click',()=>{
+      const state=button.dataset.expression;
+      if(!Object.hasOwn(expression,state))return;
+      controls.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+      artworks.forEach(artwork=>showFace(artwork,state));
+      status.textContent='Preview: '+expression[state].label+' expression. No operation is running.';
+    }));
+  }
   const launcher = document.querySelector('.jenny');
   const drawer = document.querySelector('#chat');
   const close = document.querySelector('#close');
@@ -22,17 +56,23 @@
     const indicator = document.createElement('span');
     indicator.className = 'assistant-state';
     indicator.setAttribute('role','status');
+    const face=document.createElement('div');
+    face.className='jenny-assistant-portrait';
+    face.setAttribute('aria-hidden','true');
+    face.innerHTML='<img src="assets/jenny-launcher.webp" alt="" width="52" height="52"><svg class="jenny-frame" viewBox="0 0 182 210"><image href="assets/jenny-expressions.webp" width="761" height="210"></image></svg>';
     drawer.prepend(indicator);
+    drawer.prepend(face);
     const setState = state => {
       if (!Object.hasOwn(states,state)) return;
       drawer.dataset.assistantState=state;
-      indicator.textContent=states[state];
+      indicator.textContent=state==='listening'?'Drafting · not connected':states[state];
+      showFace(face,state);
     };
     // A future authenticated assistant client may wire verified server events to setState.
     // The static site intentionally never enters operation states.
     setState('idle');
     const toggle = (visible, from=launcher) => {
-      if (visible) opener=from;
+      if (visible) { opener=from; setState('idle'); }
       drawer.hidden=!visible;
       launcher.setAttribute('aria-expanded',String(visible));
       if (visible) close.focus();
@@ -41,8 +81,11 @@
     launcher.addEventListener('click',()=>toggle(drawer.hidden));
     close.addEventListener('click',()=>toggle(false));
     openers.forEach(button=>button.addEventListener('click',()=>toggle(true,button)));
+    form.querySelector('input')?.addEventListener('input',event=>setState(event.target.value.trim()?'listening':'idle'));
     form.addEventListener('submit',event=>{
       event.preventDefault();
+      setState('warning');
+      indicator.textContent='Unavailable · not connected';
       reply.textContent='Jenny is not connected yet. No message was sent.';
     });
     drawer.addEventListener('keydown',event=>{if (event.key==='Escape')toggle(false);});

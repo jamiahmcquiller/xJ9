@@ -303,3 +303,31 @@ main[tabindex="-1"]:focus{outline:none}
 @media(max-width:760px){.concept .radar-scope{grid-column:1/-1}}
 .concept .hero h1{overflow-wrap:anywhere}
 .concept .hero .xj9-button{margin:0 6px 6px 0}
+
+/* Jenny expression artwork is presentation only; functional state is reported separately. */
+body[data-page] .jenny img{object-fit:contain;object-position:center;padding:1px}
+.concept .jenny-hero{
+  place-self:center;width:min(100%,410px);aspect-ratio:1.1;isolation:isolate;
+  grid-template:1fr/1fr;background:
+  linear-gradient(0deg,transparent 23px,#38859b1f 24px,transparent 25px) 0 0/100% 25px,
+  linear-gradient(90deg,transparent 23px,#38859b1f 24px,transparent 25px) 0 0/25px 100%
+}
+.concept .jenny-hero img,.concept .jenny-hero .jenny-frame{grid-area:1/1;width:88%;max-height:92%;height:100%;object-fit:contain}
+.jenny-frame{display:none;overflow:hidden;background:#fff;border-radius:10px}
+[data-jenny-face]:not([data-jenny-face="idle"])>img{display:none}
+[data-jenny-face]:not([data-jenny-face="idle"])>.jenny-frame{display:block}
+.jenny-expression-preview{margin:4px 0 15px}
+.jenny-expression-preview h2{font-size:17px;margin:0 0 5px}
+.jenny-expression-preview p{margin:6px 0 10px;line-height:1.4}
+.jenny-expression-choices{display:flex;gap:6px;flex-wrap:wrap}
+.jenny-expression-choices button{font-size:12px}
+.jenny-expression-choices button[aria-pressed=true]{background:var(--xj9-action);color:var(--xj9-action-ink)}
+.jenny-assistant-portrait{display:grid;place-items:center;width:52px;height:52px;margin:0 0 7px}
+.jenny-assistant-portrait>img,.jenny-assistant-portrait>.jenny-frame{width:52px;height:52px;object-fit:contain}
+@media(max-width:760px){.concept .jenny-hero{width:min(100%,255px);aspect-ratio:1.16}}
+.jenny-expression-sample{display:grid;place-items:center;text-align:center;float:left;width:92px;height:92px;margin:0 12px 8px 0}
+.jenny-expression-sample>img,.jenny-expression-sample>.jenny-frame{width:92px;height:92px;object-fit:contain}
+.jenny-expression-preview::after{content:"";display:block;clear:both}
+@media(max-width:440px){
+ .jenny-expression-sample{float:none;margin-bottom:11px}
+}
