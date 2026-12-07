@@ -18,12 +18,34 @@
     completed:{box:'826 0 259 363',label:'Completed'}
   });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let clipSerial=0;
+  const frameClips=new WeakMap();
+  const constrainFrame=(drawing,box)=>{
+    const img=drawing.querySelector('image');
+    if (!img) return;
+    const ns='http://www.w3.org/2000/svg';
+    let clipRect=frameClips.get(drawing);
+    if(!clipRect){
+      const id='xj9-expression-frame-'+(++clipSerial);
+      const defs=document.createElementNS(ns,'defs');
+      const clip=document.createElementNS(ns,'clipPath');
+      clipRect=document.createElementNS(ns,'rect');
+      clip.setAttribute('id',id);
+      clip.setAttribute('clipPathUnits','userSpaceOnUse');
+      clip.append(clipRect);defs.append(clip);drawing.prepend(defs);
+      img.setAttribute('clip-path','url(#'+id+')');
+      frameClips.set(drawing,clipRect);
+    }
+    const [x,y,width,height]=box.split(' ');
+    for(const [key,value] of Object.entries({x,y,width,height}))clipRect.setAttribute(key,value);
+    drawing.setAttribute('viewBox',box);
+  };
   const showFace = (container,state) => {
     const pose=expression[state];
     if (!container || !Object.hasOwn(expression,state) || !pose) return;
     const drawing=container.querySelector('svg.jenny-frame');
     container.dataset.jennyFace=state;
-    if (drawing) drawing.setAttribute('viewBox',pose.box);
+    if (drawing) constrainFrame(drawing,pose.box);
     if (!reduced.matches && container.animate) {
       container.animate([{opacity:.83},{opacity:1}],{duration:160,easing:'ease-out'});
     }
