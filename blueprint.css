@@ -331,3 +331,6 @@ body[data-page] .jenny img{object-fit:contain;object-position:center;padding:1px
 @media(max-width:440px){
  .jenny-expression-sample{float:none;margin-bottom:11px}
 }
+.jenny-frame{background:transparent;border-radius:0}
+.jenny-assistant-portrait,.jenny-expression-sample{background:transparent;border:0;box-shadow:none}
+#reply a{text-decoration:underline;text-underline-offset:3px}
