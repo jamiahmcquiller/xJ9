@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 290" role="img" aria-label="Original optical assistant module">
+<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0v19" fill="none" stroke="#7597a2" stroke-width=".5"/></pattern><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#556875"/><stop offset=".38" stop-color="#263641"/><stop offset=".69" stop-color="#121e27"/><stop offset="1" stop-color="#344956"/></linearGradient></defs>
+<path d="M18 18h380v254H18z" fill="url(#grid)" opacity=".35"/>
+<g fill="none" stroke="#5a818d" stroke-width=".7"><path d="M34 209V83h348v126H34zm0-144h348m-348-8v16m348-16v16M65 236h285m-285-8v16m285-16v16m-142-210v220M24 146h368M92 83l-39-32H24m300 158 40 32h33"/><path d="M95 47h34m-13-4h13m212 193h28m-11 5h11"/></g>
+<path d="M110 93h196l25 28v49l-25 27H110l-25-27v-49Z" fill="url(#metal)" stroke="#94aebb" stroke-width="2"/>
+<path d="M117 104h182l21 23v38l-21 21H117l-21-21v-38Z" fill="#162832" stroke="#7597a2" stroke-width="1.5"/>
+<path d="M126 116h164l16 15v28l-16 15H126l-16-15v-28Z" fill="#0d151a" stroke="#547380"/>
+<path d="M142 125h132v40H142z" fill="#13222a" stroke="#294c59" stroke-width="1"/>
+<g fill="none" stroke="#35c8ef"><circle cx="208" cy="145" r="16" opacity=".45"/><circle cx="208" cy="145" r="11"/><circle cx="208" cy="145" r="6" opacity=".7"/><path d="M208 118v10m0 34v10m-27-27h10m34 0h10M129 142h13l9-6 11 17 8-11h14m48 0h13l9-6 11 17 8-11h14" opacity=".75"/></g>
+<circle cx="208" cy="145" r="2.8" fill="#a6eeff"/>
+<g fill="none" stroke="#a5bdc6" stroke-width=".8"><circle cx="107" cy="122" r="3"/><circle cx="309" cy="122" r="3"/><circle cx="107" cy="168" r="3"/><circle cx="309" cy="168" r="3"/><path d="M115 93v-9h32v9m122 0v-9h32v9M115 197v10h32v-10m122 0v10h32v-10M86 136H71v18h15m245-18h15v18h-15"/></g>
+<g fill="#4593a9" font-family="monospace" font-size="8" letter-spacing="1"><text x="26" y="46">AUX / OPTICAL MODULE</text><text x="272" y="252">ASSEMBLY J-01</text><text x="189" y="78">148.00</text></g>
+</svg>
