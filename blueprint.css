@@ -1,5 +1,4 @@
-@font-face{font-family:Unbounded;src:url('assets/unbounded-900.woff2') format('woff2');font-weight:900;font-display:swap}
-:root{--accent:#007d9f;--signal:#00a9d5;--map-ink:#0a141a;--map-line:#263942;--paper-shadow:#1d28300b;--wide:Unbounded,'Arial Black',Arial,sans-serif}
+:root{--accent:var(--xj9-accent);--signal:var(--xj9-cyan);--map-ink:var(--xj9-map-bg);--map-line:var(--xj9-map-border);--paper-shadow:#1d28300b;--wide:var(--xj9-display)}
 body[data-page] header{border:0;gap:clamp(8px,2vw,30px);min-height:64px;padding:14px 5%;max-width:1510px;margin:auto}
 body[data-page] .brand img{width:clamp(88px,10vw,150px)}
 body[data-page]:not([data-page=index]) .brand small{display:none}
@@ -13,7 +12,7 @@ body[data-page] .jenny .blueprint-icon{width:15px;height:15px;margin-left:6px}
 .concept main{padding:12px 5% 34px;max-width:1510px}
 .concept .hero{padding:16px 0 22px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,62px)}
 .concept .hero>div{min-width:0;position:relative;z-index:1}
-.concept .hero label{display:inline-block;font-size:12px;letter-spacing:.08em;line-height:1.15;padding-left:9px;border-color:var(--signal)}
+.concept .hero .hero-label{display:inline-block;font-size:12px;letter-spacing:.08em;line-height:1.15;padding-left:9px;border-color:var(--signal)}
 .concept .hero h1{font-family:var(--wide);font-weight:900;font-size:clamp(40px,4.42vw,70px);line-height:.99;letter-spacing:-.06em;margin:15px 0;overflow-wrap:normal}
 .concept .hero h1 i{font-size:0;display:inline-block;background:var(--signal);width:.19em;height:.19em;margin-left:.19em;vertical-align:baseline;transform:skew(-11deg);font-size:.9em;line-height:0;color:transparent}
 .concept .hero p{font-size:clamp(15px,1.4vw,19px);line-height:1.35;margin:10px 0 18px;max-width:39ch}
@@ -295,3 +294,12 @@ body[data-page] .jenny .blueprint-icon{width:15px;height:15px;margin-left:6px}
 @media(max-width:760px){
   [data-page=index].concept .art-masterplan picture{width:clamp(145px,47.56vw,217px)}
 }
+:root{--bg:var(--xj9-bg);--fg:var(--xj9-ink);--line:var(--xj9-border);--panel:var(--xj9-surface);--accent:var(--xj9-accent);--signal:var(--xj9-cyan)}
+body{font-family:var(--xj9-body)}
+.xj9-skip{position:fixed;left:12px;top:12px;z-index:25;transform:translateY(-150%);padding:12px;border-radius:6px;background:var(--xj9-action);color:var(--xj9-action-ink)}
+.xj9-skip:focus{transform:none}
+main[tabindex="-1"]:focus{outline:none}
+.concept .radar-scope{display:block;margin:5px 0 0;color:#a4cbd5;font-size:10px;line-height:1.4}
+@media(max-width:760px){.concept .radar-scope{grid-column:1/-1}}
+.concept .hero h1{overflow-wrap:anywhere}
+.concept .hero .xj9-button{margin:0 6px 6px 0}

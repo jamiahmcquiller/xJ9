@@ -6,3 +6,6 @@ Static website preview, designed to follow the xJ9 nine-panel approved visual re
 - **Investigation:** `blueprint.js` recognizes IP, domain, HTTP(S) URL, MD5/SHA-1/SHA-256 and CVE formats locally. The homepage uses a URL fragment, so typing a target does not submit it to the Pages server. The website never sends the target to an engine. A future deployment should add an authenticated, explicitly authorized backend connector, input bounds and abuse controls, and render only verified engine responses; do not grant a static page connectivity to arbitrary targets.
 - **Jenny:** original abstract optical-module artwork. `app.js` defines view states idle, listening, thinking, scanning, warning, speaking and completed. Only idle/preview is used until an authenticated provider exists. No messages are sent and no character affiliation is suggested.
 - **Account and plan pages:** no auth, checkout or operation success states. Monthly preview prices: Civilian free, Operator $19, Command $79. No paid annual price or discount is assumed.
+
+## Defense Terminal handoff
+See [INTEGRATION.md](INTEGRATION.md) for the public-site configuration and [design/README.md](design/README.md) for shared tokens, components, icons and logo assets. No backend is implemented in this repository.

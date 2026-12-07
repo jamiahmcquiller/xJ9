@@ -44,9 +44,9 @@
     };
     let selected = null;
     types.forEach(button => button.addEventListener('click', () => {
-      selected = button.dataset.queryType;
+      selected = button.dataset.queryType==='Auto' ? null : button.dataset.queryType;
       setChoice(types,button);
-      field.placeholder = 'Example: '+examples[selected];
+      field.placeholder = selected ? 'Example: '+examples[selected] : 'Enter an IP, domain, URL, hash or CVE';
       field.focus();
     }));
     const summarize = (raw) => {
@@ -100,7 +100,7 @@
         const end=svg('circle',{cx:a,cy:b,r:1.8,class:'radar-node'});
         group.append(path,start,end);
       }
-      set(panel,'state',reachable?'PUBLIC FEED · 24H':'LAST AVAILABLE SNAPSHOT');
+      set(panel,'state',reachable&&!snapshot.delayed?'PUBLIC AGGREGATES · 24H':'DELAYED AGGREGATES · 24H');
       set(panel,'total',String(pairs.length));
       set(panel,'visible',String(mapped.length));
       set(panel,'updated',date?'Data through '+date:'Timestamp unavailable');
@@ -121,7 +121,8 @@
       const date = Number.isFinite(time.getTime()) ? new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(time) : '';
       const pairs = view.pairs.filter(pair => /^[A-Z]{2}$/.test(pair?.o) && /^[A-Z]{2}$/.test(pair?.t));
       const share = view.typeShares?.web;
-      snapshot={pairs,date,share:Number.isFinite(share)&&share>=0&&share<=100?share:null,reachable:feed.status==='live'};
+      const age = Date.now()-time.getTime();
+      snapshot={pairs,date,share:Number.isFinite(share)&&share>=0&&share<=100?share:null,reachable:feed.status==='live',delayed:!Number.isFinite(age)||age>3600000||age<-300000};
       render();
     } catch {
       if(snapshot) {snapshot.reachable=false;render();return;}

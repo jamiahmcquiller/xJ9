@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m-1-8H5v14h14v-5"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6z"/></symbol>
+ <symbol id="radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m-1-2v3h3"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm10 9-10 5-10-5m20 5-10 5-10-5"/></symbol>
+ <symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v12H10l-5 4v-4H3zm4 5h10m-10 3h7"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm9 0v6h5m-11 5h8m-8 4h8"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M15 3 9 21"/></symbol>
+</svg>
