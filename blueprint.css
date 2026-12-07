@@ -334,3 +334,13 @@ body[data-page] .jenny img{object-fit:contain;object-position:center;padding:1px
 .jenny-frame{background:transparent;border-radius:0}
 .jenny-assistant-portrait,.jenny-expression-sample{background:transparent;border:0;box-shadow:none}
 #reply a{text-decoration:underline;text-underline-offset:3px}
+
+/* Friendly website concierge; the shared Jenny face/pose frames remain untouched. */
+#chat .jenny-concierge-topics{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#chat .jenny-concierge-topics button{background:var(--xj9-panel,var(--xj9-bg));color:inherit;border:1px solid var(--xj9-border);border-radius:999px;padding:5px 10px;min-height:36px;font:inherit;font-size:.81rem;cursor:pointer;text-align:start}
+#chat .jenny-concierge-topics button:hover,#chat .jenny-concierge-topics button:focus-visible{border-color:var(--xj9-accent)}
+#chat #reply{overflow-wrap:anywhere;line-height:1.5}
+#chat #reply:empty{display:none}
+#chat #reply a{display:inline-block;margin-top:4px;text-decoration:underline;text-underline-offset:.18em}
+#chat #chatForm input{min-width:0}
+@media(max-width:450px){#chat .jenny-concierge-topics button{min-height:41px}}

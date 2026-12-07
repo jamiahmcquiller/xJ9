@@ -27,3 +27,10 @@ The map uses Offline Theory’s published 24-hour aggregates, not per-attack tel
 3. Test both signed-out and permitted signed-in reads against a non-production account; verify 401/403 do not expose data.
 4. Cache-bust the config URL in the public pages when enabling or changing a deployment so cached preview settings don’t persist.
 5. Install the matching UI package from `design/` (see [design system guide](design/README.md)).
+
+## Public Jenny concierge
+`public-concierge.js` and the website drawer are the public experience. They answer supported topics using published xJ9 information and fixed internal links. Typing or submitting a question never sends its text; unknown prompts stay local. Pricing reads only the same-origin published pricing page. Get Started and Sign In are navigation, not registration or authentication inside the chat.
+
+`site.config.js` has a separate, disabled-by-default `publicConcierge: {baseUrl, path}` option for a future **anonymous public copy service**. It accepts only a configured HTTPS origin and relative path. The client sends an anonymous GET with `?intent=` set to one of: product, systems, recon, scan, intel, shield, trace, watch, analyze, respond, repair, map, signup, signin, docs, resources, store, investigation, contact. The service returns `{"intent":"product","answer":"Public plain text"}` (420 characters at most, matching the requested intent). The client does not send cookies or a referrer, rejects redirects, ignores response links, and uses local published guidance if the service is unavailable. No user text, account identity, case IDs, customer data or security tools belong at this endpoint.
+
+The authenticated **Jenny Operational Copilot** belongs to the separate Defense Terminal source package, with its own caseboard, config, per-tenant authorization, and read endpoints. It must never reuse the anonymous copy endpoint for private case information.

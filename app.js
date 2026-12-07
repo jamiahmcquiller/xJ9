@@ -72,8 +72,8 @@
   let opener;
   if (drawer && launcher && close && form && reply) {
     const states = {
-      idle:'Website help · live AI offline', listening:'Listening', thinking:'Thinking',
-      scanning:'Scanning', warning:'Attention required', speaking:'Speaking', completed:'Completed'
+      idle:'Public website guide', listening:'Choose a topic or type a question',
+      thinking:'Looking up website information', warning:'Website guide only', completed:'Answer from the xJ9 website'
     };
     const indicator = document.createElement('span');
     indicator.className = 'assistant-state';
@@ -84,74 +84,97 @@
     face.innerHTML='<img src="assets/jenny-launcher.webp" alt="" width="52" height="52"><svg class="jenny-frame" viewBox="0 0 250 363"><image href="assets/jenny-expressions-alpha.webp" width="1085" height="363"></image></svg>';
     drawer.prepend(indicator);
     drawer.prepend(face);
-    const setState = state => {
+    const guide=window.XJ9_PUBLIC_CONCIERGE;
+    const draft=form.querySelector('input');
+    const intro=drawer.querySelector('p');
+    const oldLink=drawer.querySelector('a[href="systems.html"]');
+    oldLink?.remove();
+    if(intro)intro.textContent='Hi, I’m Jenny! I can help you find your way around xJ9. This guide uses public website information, not your account or a live AI chat.';
+    if(draft){
+      draft.placeholder='Try “What is RECON?”';
+      draft.maxLength=320;
+      draft.autocomplete='off';
+    }
+    const submit=form.querySelector('button');
+    submit?.setAttribute('aria-label','Ask Jenny about xJ9');
+    const choices=document.createElement('div');
+    choices.className='jenny-concierge-topics';
+    choices.setAttribute('role','group');
+    choices.setAttribute('aria-label','Quick website topics');
+    form.before(choices);
+    const title=drawer.querySelector('b');
+    if(title){
+      title.id='jenny-concierge-title';
+      title.textContent='Jenny / Website guide';
+      drawer.setAttribute('aria-labelledby',title.id);
+    }
+    close.setAttribute('aria-label','Close Jenny');
+    reply.setAttribute('role','status');
+    function setState(state) {
       if (!Object.hasOwn(states,state)) return;
       drawer.dataset.assistantState=state;
-      indicator.textContent=state==='listening'?'Drafting · no message leaves this page':states[state];
+      indicator.textContent=states[state];
       showFace(face,state);
-    };
-    // A future authenticated assistant client may wire verified server events to setState.
-    // The static site intentionally never enters operation states.
-    setState('idle');
+    }
+    let pending=0;
     const toggle = (visible, from=launcher) => {
-      if (visible) { opener=from; setState('idle'); }
+      if (visible) { opener=from; if(!reply.textContent || drawer.dataset.assistantState==='thinking')setState('idle'); }
+      else pending++;
       drawer.hidden=!visible;
       launcher.setAttribute('aria-expanded',String(visible));
       if (visible) close.focus();
       else if (opener?.isConnected) opener.focus();
     };
+    setState('idle');
     launcher.addEventListener('click',()=>toggle(drawer.hidden));
     close.addEventListener('click',()=>toggle(false));
     openers.forEach(button=>button.addEventListener('click',()=>toggle(true,button)));
-    const draft=form.querySelector('input');
-    const intro=drawer.querySelector('p');
-    if(intro)intro.textContent='Ask about xJ9 pricing or plan availability. This is website help, not a live AI chat.';
-    let pending=0;
+
+    const showAnswer=(copy,href,label)=>{
+      reply.textContent=copy;
+      if(href){
+        const a=document.createElement('a');
+        a.href=href;
+        a.textContent=label+' →';
+        reply.append(document.createTextNode(' '),a);
+      }
+    };
+    async function answer(intent) {
+      const request=++pending;
+      if(!intent){
+        setState('warning');
+        showAnswer('I don’t have a website answer for that. Try a topic above, or ask about one of the nine workspaces. Your question wasn’t sent.','systems.html','Browse the workspaces');
+        return;
+      }
+      setState('thinking');
+      try{
+        const result=await guide?.answerFor(intent);
+        if(request!==pending||drawer.hidden)return;
+        if(!result)throw Error('No public answer');
+        setState('completed');
+        showAnswer(result.text,result.href,result.label);
+      }catch{
+        if(request!==pending||drawer.hidden)return;
+        setState('warning');
+        showAnswer('I couldn’t load that website topic. You can still browse the xJ9 product pages.','product.html','Open the product page');
+      }
+    }
+    for(const [intent,label] of guide?.quick||[]){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=label;
+      button.addEventListener('click',()=>{if(draft)draft.value='';void answer(intent);});
+      choices.append(button);
+    }
     draft?.addEventListener('input',event=>{
       pending++;
       setState(event.target.value.trim()?'listening':'idle');
     });
-    const replyWith=(copy,link=false)=>{
-      reply.textContent=copy;
-      if(link){
-        const a=document.createElement('a');a.href='pricing.html';a.textContent='View pricing →';
-        reply.append(document.createTextNode(' '),a);
-      }
-    };
-    reply.setAttribute('role','status');
-    form.addEventListener('submit',async event=>{
+    form.addEventListener('submit',event=>{
       event.preventDefault();
-      const request=++pending;
-      const question=draft?.value.trim()||'';
-      if(!question)return;
-      if(!/\b(pric(?:e|es|ing)|costs?|plans?|subscriptions?|checkout|buy|much|annual|monthly)\b/i.test(question)){
-        setState('warning');
-        indicator.textContent='Website help · live AI offline';
-        replyWith('I can help with xJ9 pricing and availability from this site. Live AI isn’t connected, and your message wasn’t sent.');
-        return;
-      }
-      setState('thinking');
-      indicator.textContent='Reading public pricing';
-      try{
-        const pricingURL=new URL('pricing.html',location.href);
-        const result=await fetch(pricingURL,{credentials:'omit',redirect:'error',headers:{Accept:'text/html'},signal:AbortSignal.timeout(5500)});
-        if(!result.ok)throw Error();
-        const page=new DOMParser().parseFromString(await result.text(),'text/html');
-        const expected=['Civilian','Operator','Command'];
-        const plan=expected.map(name=>{
-          const card=[...page.querySelectorAll('.plans article')].find(el=>el.querySelector('h2')?.textContent.trim()===name);
-          return card?.querySelector('[data-monthly]')?.dataset.monthly;
-        });
-        if(plan.some(price=>!/^\$\d{1,5}(?:\.\d{2})?$/.test(price||'')))throw Error();
-        if(request!==pending||drawer.hidden)return;
-        setState('completed');
-        indicator.textContent='Website answer · not live AI';
-        replyWith('The proposed xJ9 plans are Civilian '+(plan[0]==='$0'?'(free)':plan[0]+'/month')+', Operator '+plan[1]+'/month, and Command '+plan[2]+'/month. Checkout isn’t open on the public site.',true);
-      }catch{
-        if(request!==pending||drawer.hidden)return;
-        setState('warning');indicator.textContent='Website help · pricing unavailable';
-        replyWith('I couldn’t load the current prices. You can check the pricing page directly.',true);
-      }
+      const value=draft?.value.trim()||'';
+      if(!value)return;
+      void answer(guide?.intentFor(value));
     });
     drawer.addEventListener('keydown',event=>{if (event.key==='Escape')toggle(false);});
   }
