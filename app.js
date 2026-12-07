@@ -50,6 +50,27 @@
   const mobile = document.querySelector('.mobile');
   const nav = document.querySelector('header nav');
   if (mobile && nav) {
+    const header = nav.closest('header');
+    const actions = header.querySelector('.actions');
+    const phone = matchMedia('(max-width: 760px)');
+    const launcherHome = launcher && document.createComment('Desktop Jenny position');
+    if (launcherHome) launcher.before(launcherHome);
+    const actionsHome = actions && document.createComment('Desktop header actions position');
+    if (actionsHome) actions.before(actionsHome);
+    const arrange = () => {
+      header.classList.toggle('phone-header', phone.matches);
+      if (phone.matches) {
+        if (launcher) mobile.before(launcher);
+        if (actions) nav.append(actions);
+      } else {
+        if (launcherHome) launcherHome.after(launcher);
+        if (actionsHome) actionsHome.after(actions);
+        nav.classList.remove('open');
+        mobile.setAttribute('aria-expanded','false');
+      }
+    };
+    arrange();
+    phone.addEventListener('change',arrange);
     nav.id='primary-navigation';
     mobile.type='button';
     mobile.setAttribute('aria-controls',nav.id);

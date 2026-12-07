@@ -213,3 +213,85 @@ body[data-page] .jenny .blueprint-icon{width:15px;height:15px;margin-left:6px}
 .manual-mark i:nth-child(3){width:66%;animation-delay:.6s}
 @keyframes manualReveal{0%,12%,100%{opacity:0}40%,72%{opacity:.75}}
 @media(prefers-reduced-motion:reduce){.globe-layers>span,.dish-head,.manual-mark i{animation:none!important}.globe-layers{opacity:.22}}
+
+/* Phone layout: clear tap areas, a compact hero, and unobstructed map controls. */
+@media(max-width:760px){
+  body[data-page] header.phone-header{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    min-height:66px;padding:8px max(4%,env(safe-area-inset-right)) 8px max(4%,env(safe-area-inset-left));
+    align-items:center;gap:8px
+  }
+  body[data-page] .phone-header .brand{min-width:0;justify-self:start}
+  body[data-page] .phone-header .brand img{width:106px;max-width:100%;height:auto}
+  body[data-page] .phone-header .mobile{
+    display:grid;place-items:center;margin:0;min-width:44px;min-height:44px;
+    padding:0;border-radius:6px;font-size:18px
+  }
+  body[data-page] .phone-header .jenny{
+    position:static;z-index:auto;min-width:44px;min-height:44px;
+    color:var(--fg);background:var(--panel);border-color:var(--line);
+    border-radius:6px;box-shadow:none;padding:4px 7px;gap:5px;font-size:11px
+  }
+  body[data-page] .phone-header .jenny img{width:25px;height:25px}
+  body[data-page] .phone-header .jenny small,
+  body[data-page] .phone-header .jenny .blueprint-icon{display:none}
+  body[data-page] .phone-header nav{grid-column:1/-1;margin:0}
+  body[data-page] .phone-header nav.open{
+    border:1px solid var(--line);border-radius:6px;padding:5px 12px 10px;background:var(--panel);
+    gap:0
+  }
+  body[data-page] .phone-header nav.open>details{padding:0;border-bottom:1px solid var(--line)}
+  body[data-page] .phone-header nav.open summary,
+  body[data-page] .phone-header nav.open>a{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px}
+  body[data-page] .phone-header .dropdown{padding:0 3px;background:transparent;border:0}
+  body[data-page] .phone-header .dropdown a{display:flex;align-items:center;min-height:44px;padding:7px 6px}
+  body[data-page] .phone-header .actions{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 0;gap:7px}
+  body[data-page] .phone-header .actions>a{
+    display:grid;place-items:center;text-align:center;min-height:44px;white-space:normal
+  }
+  body[data-page] #chat{
+    right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
+    width:min(380px,calc(100% - 20px));max-height:min(68vh,460px);overflow:auto;
+    border-radius:8px
+  }
+  body[data-page] #chat input{font-size:16px}
+  body[data-page] #chat #close,
+  body[data-page] #chat form button{min-height:44px;min-width:44px}
+  .concept main{padding-top:5px}
+  .concept .hero{gap:10px;padding:8px 0 14px}
+  .concept .hero>.blueprint-art{max-width:100%;min-width:0}
+  .concept .hero h1{font-size:clamp(25px,7.15vw,49px);overflow-wrap:anywhere}
+  .concept .hero .btn,.concept .hero .outline{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;max-width:100%;margin-bottom:6px
+  }
+  [data-page=index].concept .hero{padding-bottom:10px}
+  [data-page=index].concept .hero .art-masterplan{margin:0 auto;width:min(100%,340px)}
+  [data-page=index].concept .art-masterplan picture{height:clamp(125px,41vw,187px);width:auto;max-width:100%}
+  .concept .universal-search{min-height:48px}
+  .concept .universal-search input{font-size:16px}
+  .concept .universal-search button{min-width:49px;min-height:46px}
+  .concept .home-map-column,.concept .radar-panel,.concept .radar-display{min-width:0;width:100%}
+  .concept .radar-panel{grid-template-columns:minmax(0,1fr)}
+  .concept .radar-title{align-items:baseline;column-gap:9px;row-gap:5px;padding:11px 11px 3px;letter-spacing:.04em}
+  .concept .radar-title b,.concept .radar-title span{max-width:100%;overflow-wrap:anywhere}
+  .concept .radar-title span{font-size:10px;text-align:right}
+  .concept .radar-stats{grid-template-columns:minmax(0,1fr) auto}
+  .concept .radar-stats p{max-width:22ch;font-size:10px}
+  .concept .radar-stats dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .concept .radar-stats dl>div{display:grid;gap:3px;align-content:start}
+  .concept .radar-stats dd{white-space:nowrap}
+  .concept .radar-regions button,.query-types button,.billing button{min-height:44px}
+  .concept .status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .concept .status span{padding-inline:0}
+}
+@media(min-width:761px) and (max-width:1024px){
+  .concept .hero h1{font-size:clamp(28px,3.75vw,44px);overflow-wrap:anywhere}
+  [data-page=pricing].concept .hero h1{font-size:clamp(26px,3.35vw,39px);overflow-wrap:anywhere}
+}
+@media(prefers-color-scheme:light){
+  .radar-regions button[aria-pressed=true]{color:#006c8d}
+}
+@media(max-width:760px){
+  [data-page=index].concept .art-masterplan picture{width:clamp(145px,47.56vw,217px)}
+}
